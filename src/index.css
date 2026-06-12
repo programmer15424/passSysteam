@@ -1,0 +1,51 @@
+:root {
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  color: #173b3f;
+  background: #0d5d5a;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  min-height: 100%;
+  background: #0d5d5a;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  overflow-x: hidden;
+  background:
+    radial-gradient(circle at 12% 18%, rgba(167, 243, 208, 0.22), transparent 24rem),
+    radial-gradient(circle at 92% 78%, rgba(94, 234, 212, 0.14), transparent 27rem),
+    linear-gradient(135deg, #0f766e 0%, #0a5252 48%, #073b42 100%);
+}
+
+button,
+input {
+  font: inherit;
+}
+
+::selection {
+  color: #12383c;
+  background: #a7f3d0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
