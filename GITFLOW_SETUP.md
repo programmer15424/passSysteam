@@ -1,54 +1,56 @@
-# GitFlow Configurado ✅
+# Flujo Git del proyecto
 
-## Configuración Completada
+## Ramas
 
-✅ **Ramas principales creadas:**
-- `main` - Rama de producción (estable)
-- `develop` - Rama de desarrollo (integración)
+- `main`: producción. Cada push activa el despliegue en GitHub Pages.
+- `developer`: integración previa a producción.
+- `feature/*`: trabajo de una funcionalidad o cambio concreto.
 
-✅ **GitHub Actions configurado:**
-- Workflow de validación GitFlow
-- Testing automatizado
-- Validación de estructura de ramas
-- Deploy automático por ambiente
+## Ciclo de trabajo
 
-✅ **Documentación creada:**
-- Guía de GitFlow (`.github/GITFLOW_GUIDE.md`)
-- Configuración de protección de ramas (`.github/BRANCH_PROTECTION.md`)
-- Workflow automatizado (`.github/workflows/gitflow.yml`)
+```bash
+git switch developer
+git switch -c feature/nombre-del-cambio
 
-## Estructura del Flujo
+# Después de desarrollar y validar
+git add .
+git commit -m "feat: describir el cambio"
+git push -u origin feature/nombre-del-cambio
+```
 
-### Ramas de Trabajo
-- `feature/nombre-funcionalidad` → `develop`
-- `release/vX.X.X` → `develop` → `main`
-- `hotfix/descripcion` → `main` + `develop`
+La integración recomendada se realiza mediante pull requests:
 
-### Validaciones Automáticas
-- Solo se permiten PRs desde ramas con prefijos correctos
-- Tests y linting obligatorios
-- Revisión de código requerida
-- Deploy automático por ambiente
+1. `feature/*` hacia `developer`.
+2. `developer` hacia `main`.
+3. El merge en `main` activa el despliegue automático.
 
-## Próximos Pasos
+## Commits
 
-1. **Configurar protección de ramas en GitHub:**
-   - Ir a Settings → Branches
-   - Aplicar reglas según `.github/BRANCH_PROTECTION.md`
+Los mensajes siguen esta estructura:
 
-2. **Crear primera feature:**
-   ```bash
-   git checkout develop
-   git checkout -b feature/nueva-funcionalidad
-   # Desarrollar...
-   # Crear PR hacia develop
-   ```
+```text
+tipo: descripción breve en infinitivo
+```
 
-3. **Preparar primer release:**
-   ```bash
-   git checkout develop
-   git checkout -b release/v1.0.0
-   # Crear PR hacia develop y main
-   ```
+Tipos aceptados:
 
-El repositorio está completamente configurado para GitFlow con validaciones automáticas y documentación completa.
+- `feat`: funcionalidad.
+- `fix`: corrección.
+- `style`: interfaz y estilos.
+- `docs`: documentación.
+- `ci`: pipeline o despliegue.
+- `refactor`: reorganización sin cambio funcional.
+- `test`: pruebas.
+- `chore`: mantenimiento.
+
+## CI/CD
+
+`.github/workflows/ci-cd-pages.yml` ejecuta:
+
+1. Instalación reproducible con `npm ci`.
+2. Validación estática con `npm run lint`.
+3. Compilación de producción con `npm run build`.
+4. Publicación del artefacto en GitHub Pages cuando la rama es `main`.
+
+La ruta base de producción es `/passSysteam/` y se inyecta mediante la variable
+`VITE_BASE_PATH` durante el build.

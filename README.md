@@ -1,12 +1,46 @@
-# React + Vite
+# Generador de contraseñas
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Aplicación web desarrollada con React y Vite para crear, copiar y guardar
+contraseñas configurables.
 
-Currently, two official plugins are available:
+## Desarrollo local
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+```bash
+npm install
+npm run dev
+```
 
-## Expanding the ESLint configuration
+## Validación
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```bash
+npm run lint
+npm run build
+```
+
+## Flujo de ramas
+
+- `main`: versión estable y desplegada en producción.
+- `developer`: integración de funcionalidades terminadas.
+- `feature/*`: desarrollo aislado de cada cambio.
+
+Las ramas `feature/*` se integran en `developer`. Cuando el conjunto está listo
+para producción, `developer` se integra en `main`.
+
+## Convención de commits
+
+Se utilizan mensajes de estilo Conventional Commits:
+
+- `feat:` nueva funcionalidad.
+- `fix:` corrección de errores.
+- `style:` cambios visuales sin alterar la lógica.
+- `docs:` documentación.
+- `ci:` automatización y despliegue.
+- `chore:` mantenimiento.
+
+## CI/CD
+
+El workflow de GitHub Actions valida lint y build en `main`, `developer`,
+`feature/*` y pull requests. Los pushes a `main` se despliegan automáticamente
+en GitHub Pages.
+
+Producción: <https://programmer15424.github.io/passSysteam/>
